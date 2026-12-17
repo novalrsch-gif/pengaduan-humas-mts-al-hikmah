@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Pengaduan Humas — MTs Al-Hikmah Kota Kediri</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #f4f7f5; color: #1f2937; line-height: 1.55; }
+    header { background: #14532d; color: #fff; padding: 1.2rem 1rem; text-align: center; }
+    nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; background: #0f3f22; padding: 0.6rem; }
+    nav button { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 0.4rem 0.85rem; border-radius: 6px; cursor: pointer; }
+    nav button.active { background: #d97706; border-color: #d97706; }
+    main { max-width: 920px; margin: 1.2rem auto; padding: 0 1rem 2rem; }
+    .gate { max-width: 420px; margin: 3rem auto; padding: 0 1rem; }
+    .card { background: #fff; border: 1px solid #d1d5db; border-radius: 10px; padding: 1.2rem; margin-bottom: 1rem; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    label { display: block; font-weight: 600; margin-top: 0.75rem; font-size: 0.9rem; }
+    input, select, textarea { width: 100%; padding: 0.58rem; margin-top: 0.25rem; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; }
+    textarea { min-height: 100px; }
+    .btn { margin-top: 0.9rem; background: #14532d; color: #fff; border: none; padding: 0.65rem 1.1rem; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    .btn-sec { margin-top: 0.9rem; margin-left: 0.4rem; background: #e5e7eb; color: #1f2937; border: none; padding: 0.65rem 0.95rem; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    .msg { display: none; margin-top: 0.8rem; padding: 0.75rem; border-radius: 6px; white-space: pre-line; font-size: 0.9rem; }
+    .ok { display: block; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+    .err { display: block; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.6rem; font-size: 0.88rem; }
+    th, td { border: 1px solid #d1d5db; padding: 0.55rem; text-align: left; }
+    th { background: #ecfdf5; color: #14532d; }
+  </style>
+</head>
+<body>
+  <div id="loginGate" class="gate">
+    <div class="card">
+      <h2 style="color:#14532d;margin-bottom:0.4rem;">Login Portal Pengaduan Humas</h2>
+      <p style="font-size:0.9rem;color:#4b5563;">MTs Al-Hikmah Kota Kediri — Verifikasi OTP email sebelum masuk.</p>
+      <form id="fReq">
+        <label for="email">Email Aktif</label>
+        <input id="email" type="email" required placeholder="nama@gmail.com" />
+        <button class="btn" type="submit">Kirim Kode OTP</button>
+      </form>
+      <form id="fVer" style="display:none;">
+        <label for="kode">Kode OTP (6 digit)</label>
+        <input id="kode" type="text" maxlength="6" required placeholder="123456" />
+        <button class="btn" type="submit">Verifikasi &amp; Masuk</button>
+        <button id="btnGanti" class="btn-sec" type="button">Ganti Email</button>
+      </form>
+      <div id="loginMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <div id="app" style="display:none;">
+    <header>
+      <h2>Layanan Pengaduan Satu Pintu Humas</h2>
+      <p id="userEmail" style="font-size:0.88rem;margin-top:0.2rem;"></p>
+    </header>
+    <nav>
+      <button class="active" data-tab="manual">Manual</button>
+      <button data-tab="sop">SOP 6 Tahap</button>
+      <button data-tab="lapor">Kirim Pengaduan</button>
+      <button data-tab="riwayat">Daftar Laporan</button>
+    </nav>
+    <main>
+      <section id="manual" class="panel active">
+        <div class="card">
+          <h3>Manual Pengaduan Humas</h3>
+          <p>Berlandaskan nilai <strong>shiddiq</strong> (jujur), <strong>amanah</strong> (menjaga kerahasiaan), dan <strong>musyawarah</strong> untuk kategori Akademik/Pembelajaran, Administrasi, Kesiswaan, dan Sarana Prasarana.</p>
+        </div>
+      </section>
+      <section id="sop" class="panel">
+        <div class="card">
+          <h3>SOP 6 Tahap</h3>
+          <table>
+            <thead><tr><th>Tahap</th><th>Standar Waktu</th></tr></thead>
+            <tbody>
+              <tr><td>1. Penerimaan satu pintu</td><td>Maksimal 15 menit (jam kerja)</td></tr>
+              <tr><td>2. Pencatatan di Google Sheets</td><td>15–30 menit</td></tr>
+              <tr><td>3. Klasifikasi &amp; verifikasi</td><td>Maksimal 1×24 jam</td></tr>
+              <tr><td>4. Tindak lanjut &amp; musyawarah</td><td>1–3 hari kerja</td></tr>
+              <tr><td>5. Penyampaian hasil</td><td>Maksimal 1×24 jam pascasolusi</td></tr>
+              <tr><td>6. Evaluasi &amp; pelaporan</td><td>Akhir bulan / semester</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="lapor" class="panel">
+        <div class="card">
+          <h3>Formulir Pengaduan</h3>
+          <form id="fLapor">
+            <label for="nama">Nama Wali (min 3 karakter)</label>
+            <input id="nama" type="text" required />
+            <label for="kelas">Kelas / Unit</label>
+            <input id="kelas" type="text" required />
+            <label for="kategori">Kategori</label>
+            <select id="kategori">
+              <option>Akademik / Pembelajaran</option>
+              <option>Administrasi</option>
+              <option>Kesiswaan</option>
+              <option>Sarana Prasarana</option>
+            </select>
+            <label for="isi">Uraian Pengaduan (min 20 karakter)</label>
+            <textarea id="isi" required></textarea>
+            <button class="btn" type="submit">Kirim Pengaduan</button>
+          </form>
+          <div id="laporMsg" class="msg"></div>
+        </div>
+      </section>
+      <section id="riwayat" class="panel">
+        <div class="card">
+          <h3>Daftar Laporan</h3>
+          <table>
+            <thead><tr><th>Tiket</th><th>Pelapor</th><th>Kategori</th><th>Uraian</th><th>Status</th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const API_URL =
+      "https://" +
+      ["script", "google", "com"].join(".") +
+      "/macros/s/AKfycbxO50lzuEuJZdzBLkitk5nFq17Uj2ft-iUtSphupFDRPywbDzMFIj6dwhAUGFLRjWNJ/exec";
+    let emailAktif = "";
+
+    function pesan(id, teks, ok) {
+      const el = document.getElementById(id);
+      el.className = "msg " + (ok ? "ok" : "err");
+      el.textContent = teks;
+    }
+
+    async function api(body) {
+      const r = await fetch(API_URL, { method: "POST", redirect: "follow", body: JSON.stringify(body) });
+      return JSON.parse(await r.text());
+    }
+
+    document.getElementById("fReq").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      emailAktif = document.getElementById("email").value.trim();
+      try {
+        const res = await api({ aksi: "kirim_otp", email: emailAktif });
+        pesan("loginMsg", res.message, res.ok);
+        if (res.ok) {
+          document.getElementById("fReq").style.display = "none";
+          document.getElementById("fVer").style.display = "block";
+        }
+      } catch (err) {
+        pesan("loginMsg", "Gagal menghubungi server: " + err.message, false);
+      }
+    });
+
+    document.getElementById("fVer").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const res = await api({ aksi: "verifikasi_otp", email: emailAktif, kode: document.getElementById("kode").value.trim() });
+        if (!res.ok) return pesan("loginMsg", res.message, false);
+        sessionStorage.setItem("humas_token", res.data.token);
+        sessionStorage.setItem("humas_email", res.data.email);
+        document.getElementById("loginGate").style.display = "none";
+        document.getElementById("app").style.display = "block";
+        document.getElementById("userEmail").textContent = "Login: " + res.data.email;
+      } catch (err) {
+        pesan("loginMsg", "Gagal verifikasi: " + err.message, false);
+      }
+    });
+
+    document.getElementById("btnGanti").addEventListener("click", () => {
+      document.getElementById("fVer").style.display = "none";
+      document.getElementById("fReq").style.display = "block";
+      document.getElementById("loginMsg").className = "msg";
+    });
+
+    document.querySelectorAll("nav button").forEach((b) => {
+      b.addEventListener("click", async () => {
+        document.querySelectorAll("nav button").forEach((x) => x.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        document.getElementById(b.dataset.tab).classList.add("active");
+        if (b.dataset.tab === "riwayat") {
+          const res = await api({ aksi: "daftar_laporan", token: sessionStorage.getItem("humas_token") });
+          const tb = document.getElementById("tbody");
+          tb.textContent = "";
+          ((res.data && res.data.laporan) || []).forEach((row) => {
+            const tr = document.createElement("tr");
+            [row.id, row.nama + " (" + row.kelas + ")", row.kategori, row.isi, row.status].forEach((v) => {
+              const td = document.createElement("td");
+              td.textContent = v;
+              tr.appendChild(td);
+            });
+            tb.appendChild(tr);
+          });
+        }
+      });
+    });
+
+    document.getElementById("fLapor").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const res = await api({
+          aksi: "kirim_laporan",
+          token: sessionStorage.getItem("humas_token"),
+          nama: document.getElementById("nama").value.trim(),
+          kelas: document.getElementById("kelas").value.trim(),
+          kategori: document.getElementById("kategori").value,
+          isi: document.getElementById("isi").value.trim()
+        });
