@@ -194,7 +194,7 @@
       });
     });
 
-    document.getElementById("fLapor").addEventListener("submit", async (e) => {
+        document.getElementById("fLapor").addEventListener("submit", async (e) => {
       e.preventDefault();
       try {
         const res = await api({
@@ -205,3 +205,12 @@
           kategori: document.getElementById("kategori").value,
           isi: document.getElementById("isi").value.trim()
         });
+        pesan("laporMsg", res.ok ? res.message + "\n\n" + res.data.balasan : res.message, !!res.ok);
+        if (res.ok) e.target.reset();
+      } catch (err) {
+        pesan("laporMsg", "Gagal mengirim laporan: " + err.message, false);
+      }
+    });
+  </script>
+</body>
+</html>
